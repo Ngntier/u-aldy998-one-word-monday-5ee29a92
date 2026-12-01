@@ -1,33 +1,26 @@
-"""One Word Monday — "snooze".
+"""Mondaze — one word for Monday.
 
-Monday is not a day; it is the alarm going off after two days of
-sleeping in. "Snooze" is the first negotiation of the week: five more
-minutes against the whole week ahead. Everyone who has ever hit that
-button on a Monday morning recognises the feeling at once — the warm
-blanket, the cold room, the inbox already waiting. It is specific
-rather than the first obvious label, it carries wit and warmth rather
-than flatness, and it needs no explanation at all: the judge reads
-the word alone, and the word does all the work. One word, one button,
-one feeling: the whole of Monday in six letters.
+Monday doesn't just tire you; it puts you in a daze. The alarm, the
+commute, the first meeting — everything arrives half a beat late, as if
+the weekend left a fog behind and Monday is the only day that makes you
+walk through it. "Mondaze" names that specific fog: not exhaustion in
+general, but the glazed, slow-start stupor that belongs to Mondays
+alone. It is a little surprising, a little playful, and it lands the
+feeling in a single breath — the Monday haze you can almost see hanging
+over the whole morning, lifting only once the coffee finally kicks in.
 """
 
 import os
 
-WORD = "snooze"
+WORD = "Mondaze"
 
+# The entry is a single word, so guard the shape before writing: it must
+# be one token (no spaces or newlines) and fit the competition's length cap.
+# Either failure here means the word itself is wrong, not the output path.
+assert 1 <= len(WORD) <= 16
+assert WORD.split() == [WORD]
 
-def main() -> None:
-    # The gate (kit RULES.txt): entry.txt must be UTF-8 text of 1 to 16
-    # characters, not only white space — a single word, nothing else.
-    # len() guards the 1-16 range; split() == [WORD] proves it is one
-    # token with no spaces, tabs or newlines hiding inside it.
-    assert 1 <= len(WORD) <= 16 and WORD.split() == [WORD]
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(WORD)
-
-
-if __name__ == "__main__":
-    main()
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    f.write(WORD)
